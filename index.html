@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moperix — Your service business on autopilot</title>
+<meta name="description" content="Moperix is the simple system for service companies: scheduling, jobs, quotes, invoices, crews and payments in one place. Unlimited users. 15-day free trial, no card required.">
+<link rel="icon" type="image/png" href="assets/icono-app-moperix.png">
+<link rel="apple-touch-icon" href="assets/icono-app-moperix.png">
+<style>
+  :root{
+    --navy:#0a1f44; --navy2:#0e2a5c; --lime:#a3e635; --lime-dark:#65a30d;
+    --ink:#12233f; --muted:#5b6b82; --bg:#ffffff; --bg-soft:#f3f7ee; --line:#e2e8f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .nav img.logo{height:44px;width:auto}
+  .nav .spacer{flex:1}
+  .nav a.link{text-decoration:none;font-weight:600;color:var(--navy);font-size:15px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:#fff;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px;color:var(--muted)}
+  .lang button.active{background:var(--navy);color:#fff}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 22px;font-size:15px;cursor:pointer;border:0}
+  .btn-lime{background:var(--lime);color:var(--navy)}
+  .btn-lime:hover{background:#b7ef63}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#123a7d 100%);color:#fff;padding:64px 0 72px}
+  .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .hero h1{font-size:44px;line-height:1.12;font-weight:800;letter-spacing:-.5px}
+  .hero h1 .hl{color:var(--lime)}
+  .hero p.lead{margin:18px 0 26px;font-size:18px;color:#dbe6f7;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .notes{margin-top:16px;font-size:14px;color:#b9cbe8}
+  .hero .shot{border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid rgba(163,230,53,.55)}
+  .hero .shot img{display:block;width:100%;height:auto}
+  /* Goal strip */
+  .goal{background:var(--bg-soft);border-bottom:1px solid var(--line);padding:22px 0;text-align:center}
+  .goal p{font-size:17px;color:var(--navy);max-width:820px;margin:0 auto}
+  .goal strong{color:var(--lime-dark)}
+  /* Sections */
+  section{padding:64px 0}
+  h2{font-size:32px;color:var(--navy);text-align:center;letter-spacing:-.3px}
+  .sub{text-align:center;color:var(--muted);max-width:640px;margin:10px auto 40px;font-size:16px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+  .card .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+  .step .n{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--lime);color:var(--navy);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .step h3{color:var(--navy);margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+  /* Pricing */
+  .pricing{background:var(--bg-soft)}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center;position:relative}
+  .price-card.featured{border:3px solid var(--lime);box-shadow:0 12px 30px rgba(10,31,68,.12)}
+  .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--lime);color:var(--navy);font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.4px}
+  .price-card h3{color:var(--navy);font-size:20px}
+  .price{font-size:40px;font-weight:800;color:var(--navy);margin:10px 0 2px}
+  .price small{font-size:15px;color:var(--muted);font-weight:600}
+  .annual{color:var(--lime-dark);font-weight:700;font-size:14px;margin-bottom:14px}
+  .price-card ul{list-style:none;text-align:left;margin:0 auto 20px;max-width:230px;color:var(--muted);font-size:14.5px}
+  .price-card ul li{padding:5px 0 5px 22px;position:relative}
+  .price-card ul li::before{content:"✓";position:absolute;left:0;color:var(--lime-dark);font-weight:800}
+  .unlimited{text-align:center;margin-top:22px;font-weight:700;color:var(--navy)}
+  /* Security + CTA */
+  .security{text-align:center}
+  .security .shield{font-size:40px}
+  .security p{max-width:680px;margin:10px auto 0;color:var(--muted);font-size:16px}
+  .final{background:var(--navy);color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final p{color:#c8d8f2;margin:10px auto 26px;max-width:560px}
+  footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer a{color:var(--navy);font-weight:600;text-decoration:none}
+  @media (max-width:860px){
+    .hero .grid{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+    .cards,.steps{grid-template-columns:1fr}
+    .nav a.link{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     DESPLIEGUE: reemplazar la URL del piloto en el script al final
+     de este archivo (const PILOT_URL). Es el ÚNICO cambio pendiente
+     antes de publicar: pegar ahí la URL pública vigente del sistema.
+     ============================================================ -->
+
+<header>
+  <div class="wrap nav">
+    <img class="logo" src="assets/logo-completo-moperix.webp" alt="Moperix">
+    <div class="spacer"></div>
+    <a class="link" href="#features" data-en="Features" data-es="Funciones">Features</a>
+    <a class="link" href="#pricing" data-en="Pricing" data-es="Precios">Pricing</a>
+    <a class="link" href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+    <a class="btn btn-lime btn-sm pilot-link" href="#" data-en="Enter the system" data-es="Entrar al sistema">Enter the system</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1 data-en="Your service business, <span class='hl'>on autopilot.</span>" data-es="Tu empresa de servicios, <span class='hl'>en piloto automático.</span>">Your service business, <span class="hl">on autopilot.</span></h1>
+      <p class="lead" data-en="Scheduling, jobs, quotes, invoices, crews and payments — one simple system built for roofing, plumbing, cleaning, landscaping, A/C, electrical and every field-service trade." data-es="Agenda, trabajos, cotizaciones, facturas, equipos y cobros — un solo sistema simple para roofing, plomería, limpieza, jardinería, aire acondicionado, electricidad y todos los oficios de servicio.">Scheduling, jobs, quotes, invoices, crews and payments — one simple system built for roofing, plumbing, cleaning, landscaping, A/C, electrical and every field-service trade.</p>
+      <div class="cta">
+        <a class="btn btn-lime pilot-link" href="#" data-en="Start your free trial" data-es="Empieza tu prueba gratis">Start your free trial</a>
+        <a class="btn btn-ghost" href="#features" data-en="See how it works" data-es="Mira cómo funciona">See how it works</a>
+      </div>
+      <p class="notes" data-en="15 days free · No card required · Unlimited users on every plan" data-es="15 días gratis · Sin tarjeta · Usuarios ilimitados en todos los planes">15 days free · No card required · Unlimited users on every plan</p>
+    </div>
+    <div class="shot"><img src="assets/banner-moperix.webp" alt="Moperix — scheduling, jobs, quotes, invoices, employees, reports"></div>
+  </div>
+</div>
+
+<div class="goal">
+  <div class="wrap">
+    <p data-en="Moperix was built with one goal: help service companies <strong>grow their profit by 25–30%</strong> by cutting the paperwork, the forgotten follow-ups and the money that slips through the cracks." data-es="Moperix nació con una meta: ayudar a las empresas de servicios a <strong>aumentar su utilidad entre 25 y 30%</strong> cortando el papeleo, los seguimientos olvidados y el dinero que se escapa.">Moperix was built with one goal: help service companies <strong>grow their profit by 25–30%</strong> by cutting the paperwork, the forgotten follow-ups and the money that slips through the cracks.</p>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-en="Everything your company needs. Nothing it doesn't." data-es="Todo lo que tu empresa necesita. Nada que le sobre.">Everything your company needs. Nothing it doesn't.</h2>
+    <p class="sub" data-en="Big buttons, one action per screen. Your crew just taps and goes — no training marathons, no confusing menus." data-es="Botones grandes, una acción por pantalla. Tu equipo solo aprieta y sigue — sin cursos eternos ni menús confusos.">Big buttons, one action per screen. Your crew just taps and goes — no training marathons, no confusing menus.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">📅</div><h3 data-en="Smart scheduling" data-es="Agenda inteligente">Smart scheduling</h3><p data-en="Visits and jobs on one map-based agenda. Every assignment reaches your crew with the client's address and a Maps button." data-es="Visitas y trabajos en una sola agenda con mapa. Cada asignación llega a tu equipo con la dirección del cliente y botón de Maps.">Visits and jobs on one map-based agenda. Every assignment reaches your crew with the client's address and a Maps button.</p></div>
+      <div class="card"><div class="ic">🧰</div><h3 data-en="Jobs under control" data-es="Trabajos bajo control">Jobs under control</h3><p data-en="From first visit to final photo: proposals, approvals, multi-day jobs that stay 'in progress' until they're truly done." data-es="De la primera visita a la foto final: propuestas, aprobaciones y trabajos de varios días que quedan 'en progreso' hasta terminar de verdad.">From first visit to final photo: proposals, approvals, multi-day jobs that stay 'in progress' until they're truly done.</p></div>
+      <div class="card"><div class="ic">📝</div><h3 data-en="Quotes in minutes" data-es="Cotizaciones en minutos">Quotes in minutes</h3><p data-en="Quotes with photos and AI help, ready to send. Deposits are calculated automatically at the percentage your company sets." data-es="Cotizaciones con fotos y ayuda de la IA, listas para enviar. El depósito inicial se calcula solo, al porcentaje que tu empresa decida.">Quotes with photos and AI help, ready to send. Deposits are calculated automatically at the percentage your company sets.</p></div>
+      <div class="card"><div class="ic">💳</div><h3 data-en="Get paid from the phone" data-es="Cobra desde el teléfono">Get paid from the phone</h3><p data-en="Invoices and card payments by tap, link or QR — right from your phone. Every client company charges into its own account." data-es="Facturas y cobros con tarjeta por toque, enlace o QR — directo desde el teléfono. Cada empresa cobra a su propia cuenta.">Invoices and card payments by tap, link or QR — right from your phone. Every client company charges into its own account.</p></div>
+      <div class="card"><div class="ic">📦</div><h3 data-en="Inventory &amp; expenses" data-es="Inventario y gastos">Inventory &amp; expenses</h3><p data-en="Stock with low-level alerts, and expenses the AI reads straight from a photo of the receipt. Nothing gets lost." data-es="Inventario con alertas de nivel bajo, y gastos que la IA lee directo de la foto del recibo. Nada se pierde.">Stock with low-level alerts, and expenses the AI reads straight from a photo of the receipt. Nothing gets lost.</p></div>
+      <div class="card"><div class="ic">📊</div><h3 data-en="Reports that show the money" data-es="Reportes que muestran el dinero">Reports that show the money</h3><p data-en="See what's earned, what's owed and what's spent — per job, per crew, per week. Decisions with real numbers." data-es="Mira lo ganado, lo que te deben y lo gastado — por trabajo, por equipo, por semana. Decisiones con números reales.">See what's earned, what's owed and what's spent — per job, per crew, per week. Decisions with real numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 data-en="Up and running in three steps" data-es="Funcionando en tres pasos">Up and running in three steps</h2>
+    <p class="sub" data-en="Registration takes about 30 seconds. Your data stays yours from day one." data-es="Registrarse toma unos 30 segundos. Tus datos son tuyos desde el primer día.">Registration takes about 30 seconds. Your data stays yours from day one.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-en="Create your company" data-es="Crea tu empresa">Create your company</h3><p data-en="Sign up free and set your services, prices and deposit percentage." data-es="Regístrate gratis y configura tus servicios, precios y porcentaje de depósito.">Sign up free and set your services, prices and deposit percentage.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-en="Bring your clients in" data-es="Trae a tus clientes">Bring your clients in</h3><p data-en="Import your client list from any platform, Excel or a simple file — with a guided preview before anything is saved." data-es="Importa tu lista de clientes de cualquier plataforma, Excel o un archivo simple — con vista previa guiada antes de guardar nada.">Import your client list from any platform, Excel or a simple file — with a guided preview before anything is saved.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-en="Run the week from your phone" data-es="Maneja la semana desde el teléfono">Run the week from your phone</h3><p data-en="Schedule, quote, charge and close jobs — your whole operation in your pocket." data-es="Agenda, cotiza, cobra y cierra trabajos — toda tu operación en el bolsillo.">Schedule, quote, charge and close jobs — your whole operation in your pocket.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <h2 data-en="Simple pricing. Unlimited users." data-es="Precios simples. Usuarios ilimitados.">Simple pricing. Unlimited users.</h2>
+    <p class="sub" data-en="Start with 15 days free — no card required. Pay annually and save 30%." data-es="Empieza con 15 días gratis — sin tarjeta. Paga anual y ahorra 30%.">Start with 15 days free — no card required. Pay annually and save 30%.</p>
+    <div class="cards">
+      <div class="price-card">
+        <h3>Essential</h3>
+        <div class="price">$29.99<small>/mo</small></div>
+        <div class="annual" data-en="$252/year with annual billing" data-es="$252/año con pago anual">$252/year with annual billing</div>
+        <ul>
+          <li data-en="Unlimited users" data-es="Usuarios ilimitados">Unlimited users</li>
+          <li data-en="Scheduling, jobs &amp; clients" data-es="Agenda, trabajos y clientes">Scheduling, jobs &amp; clients</li>
+          <li data-en="Quotes &amp; invoices" data-es="Cotizaciones y facturas">Quotes &amp; invoices</li>
+          <li data-en="Card payments" data-es="Cobros con tarjeta">Card payments</li>
+        </ul>
+        <a class="btn btn-navy pilot-link" href="#" data-en="Start free" data-es="Empezar gratis">Start free</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge" data-en="MOST POPULAR" data-es="EL FAVORITO">MOST POPULAR</div>
+        <h3>Growth</h3>
+        <div class="price">$49<small>/mo</small></div>
+        <div class="annual" data-en="$412/year with annual billing" data-es="$412/año con pago anual">$412/year with annual billing</div>
+        <ul>
+          <li data-en="Everything in Essential" data-es="Todo lo de Esencial">Everything in Essential</li>
+          <li data-en="Inventory &amp; expense control" data-es="Inventario y control de gastos">Inventory &amp; expense control</li>
+          <li data-en="AI receipt reading" data-es="Lectura de recibos con IA">AI receipt reading</li>
+          <li data-en="Subcontractor management" data-es="Manejo de subcontratistas">Subcontractor management</li>
+        </ul>
+        <a class="btn btn-lime pilot-link" href="#" data-en="Start free" data-es="Empezar gratis">Start free</a>
+      </div>
+      <div class="price-card">
+        <h3>Pro</h3>
+        <div class="price">$99<small>/mo</small></div>
+        <div class="annual" data-en="$832/year with annual billing" data-es="$832/año con pago anual">$832/year with annual billing</div>
+        <ul>
+          <li data-en="Everything in Growth" data-es="Todo lo de Crecimiento">Everything in Growth</li>
+          <li data-en="The strongest AI in Moperix" data-es="La IA más fuerte de Moperix">The strongest AI in Moperix</li>
+          <li data-en="AI assistant for your whole team" data-es="Asistente IA para todo tu equipo">AI assistant for your whole team</li>
+          <li data-en="Priority support" data-es="Soporte prioritario">Priority support</li>
+        </ul>
+        <a class="btn btn-navy pilot-link" href="#" data-en="Start free" data-es="Empezar gratis">Start free</a>
+      </div>
+    </div>
+    <p class="unlimited" data-en="Every plan includes unlimited users — your whole crew, one price." data-es="Todos los planes incluyen usuarios ilimitados — todo tu equipo, un solo precio.">Every plan includes unlimited users — your whole crew, one price.</p>
+  </div>
+</section>
+
+<section class="security">
+  <div class="wrap">
+    <div class="shield">🔒</div>
+    <h2 data-en="Your data is yours. Period." data-es="Tus datos son tuyos. Y punto.">Your data is yours. Period.</h2>
+    <p data-en="Each company's client data is encrypted and secure. Moperix does not access it — every company owns its data, and can export it whenever it wants." data-es="Los datos de clientes de cada empresa están encriptados y seguros. Moperix no accede a ellos — cada empresa es dueña de sus datos y puede exportarlos cuando quiera.">Each company's client data is encrypted and secure. Moperix does not access it — every company owns its data, and can export it whenever it wants.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-en="Ready to put your business on autopilot?" data-es="¿Listo para poner tu empresa en piloto automático?">Ready to put your business on autopilot?</h2>
+    <p data-en="Try Moperix free for 15 days. No card, no commitment — just your company, organized." data-es="Prueba Moperix gratis por 15 días. Sin tarjeta y sin compromiso — solo tu empresa, organizada.">Try Moperix free for 15 days. No card, no commitment — just your company, organized.</p>
+    <a class="btn btn-lime pilot-link" href="#" data-en="Start your free trial" data-es="Empieza tu prueba gratis">Start your free trial</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap row">
+    <div>© 2026 Servicios Florida LLC · Moperix</div>
+    <div>
+      <a href="mailto:pilotautomatic@moperix.com">pilotautomatic@moperix.com</a> ·
+      <a href="tel:+17723179944">772-317-9944</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============================================================
+     DESPLIEGUE — ÚNICO CAMBIO PENDIENTE:
+     Pegar aquí la URL pública vigente del piloto de Moperix.
+     Todos los botones "Entrar al sistema / Start free" la usan.
+     ============================================================ */
+  const PILOT_URL = "PENDIENTE_URL_PILOTO";
+  document.querySelectorAll('.pilot-link').forEach(function(a){ a.href = PILOT_URL; });
+
+  function setLang(lang){
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      const v = el.getAttribute('data-' + lang);
+      if (v !== null) el.innerHTML = v;
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('moperix-lang', lang); } catch(e) {}
+  }
+  (function(){
+    let saved = null;
+    try { saved = localStorage.getItem('moperix-lang'); } catch(e) {}
+    if (saved === 'es') setLang('es');
+  })();
+</script>
+</body>
+</html>
