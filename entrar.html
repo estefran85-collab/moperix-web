@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moperix — Request access</title>
+<meta name="description" content="Moperix is opening by invitation during the pilot. Request your access and we will activate it for you.">
+<link rel="icon" type="image/png" href="assets/icono-app-moperix.png">
+<style>
+:root{--navy:#0B1F3A;--navy2:#0e2a5c;--lime:#a3e635;--lime-dark:#65a30d;--ink:#12233f;--muted:#5b6b82;--bg:#ffffff;--line:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:18px;max-width:1120px;margin:0 auto;padding:10px 20px}
+.nav img.logo{height:44px;width:auto}
+.nav .spacer{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px;color:var(--muted)}
+.lang button.active{background:var(--navy);color:#fff}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#123a7d 100%);color:#fff;padding:64px 0 72px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero .card{max-width:680px;margin:0 auto;text-align:center}
+.hero img.logo{height:88px;width:auto;margin-bottom:20px}
+.badge{display:inline-block;background:var(--lime);color:var(--navy);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.4px;margin-bottom:18px}
+.hero h1{font-size:42px;line-height:1.12;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{color:var(--lime)}
+.hero p.lead{margin:18px auto 26px;font-size:18px;color:#dbe6f7;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:14px 22px;font-size:16px;cursor:pointer;border:0}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-lime:hover{background:#b7ef63}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.back{display:inline-block;margin-top:28px;color:#dbe6f7;text-decoration:none;font-weight:600}
+.back:hover{color:#fff}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:640px){.hero h1{font-size:32px}.cta{flex-direction:column}.btn{text-align:center}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a href="https://moperix.com"><img class="logo" src="assets/icono-app-moperix.png" alt="Moperix"></a>
+<div class="spacer"></div>
+<div class="lang">
+<button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+<button id="btn-es" onclick="setLang('es')">ES</button>
+</div>
+</div>
+</header>
+<main class="hero">
+<div class="wrap">
+<div class="card">
+<img class="logo" src="assets/icono-app-moperix.png" alt="Moperix">
+<p class="badge" data-en="Invitation-only pilot" data-es="Piloto solo por invitación">Invitation-only pilot</p>
+<h1 data-en="Moperix is opening by invitation during the pilot." data-es="Moperix está abriendo por invitación durante el piloto.">Moperix is opening by invitation during the pilot.</h1>
+<p class="lead" data-en="Request your access and we will activate it for you." data-es="Pide tu acceso y te lo activamos.">Request your access and we will activate it for you.</p>
+<div class="cta">
+<a class="btn btn-lime" href="mailto:pilotautomatic@moperix.com" data-en="Request access" data-es="Solicitar acceso">Request access</a>
+<a class="btn btn-ghost" href="tel:+17726667566" data-en="Call support: +1 (772) 666-7566" data-es="Llamar a soporte: +1 (772) 666-7566">Call support: +1 (772) 666-7566</a>
+</div>
+<a class="back" href="https://moperix.com" data-en="← Back to moperix.com" data-es="← Volver a moperix.com">← Back to moperix.com</a>
+</div>
+</div>
+</main>
+<footer>Moperix — Your service business on autopilot</footer>
+<script>
+function setLang(lang){
+document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+lang);});
+document.documentElement.lang=lang;
+document.getElementById('btn-en').classList.toggle('active',lang==='en');
+document.getElementById('btn-es').classList.toggle('active',lang==='es');
+try{localStorage.setItem('moperix-lang',lang);}catch(e){}
+}
+try{var saved=localStorage.getItem('moperix-lang');if(saved==='es')setLang('es');}catch(e){}
+</script>
+</body>
+</html>
