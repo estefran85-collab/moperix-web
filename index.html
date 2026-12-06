@@ -50,7 +50,7 @@
   section{padding:64px 0}
   h2{font-size:32px;color:var(--navy);text-align:center;letter-spacing:-.3px}
   .sub{text-align:center;color:var(--muted);max-width:640px;margin:10px auto 40px;font-size:16px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pricing .cards{grid-template-columns:repeat(4,1fr)}
   .card{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
   .card .ic{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--lime);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
   .card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
@@ -85,7 +85,7 @@
   @media (max-width:860px){
     .hero .grid{grid-template-columns:1fr}
     .hero h1{font-size:34px}
-    .cards,.steps{grid-template-columns:1fr}
+    .cards,.steps,.pricing .cards{grid-template-columns:1fr}
     .nav a.link{display:none}
   }
 </style>
@@ -122,7 +122,7 @@
         <a class="btn btn-lime pilot-link" href="#" data-en="Start your free trial" data-es="Empieza tu prueba gratis">Start your free trial</a>
         <a class="btn btn-ghost" href="#features" data-en="See how it works" data-es="Mira cómo funciona">See how it works</a>
       </div>
-      <p class="notes" data-en="15 days free · No card required · Unlimited users on every plan" data-es="15 días gratis · Sin tarjeta · Usuarios ilimitados en todos los planes">15 days free · No card required · Unlimited users on every plan</p>
+      <p class="notes" data-en="15 days free · No card required · Unlimited users from Essential up" data-es="15 días gratis · Sin tarjeta · Usuarios ilimitados desde Esencial">15 days free · No card required · Unlimited users from Essential up</p>
     </div>
     <div class="shot"><img src="assets/banner-moperix.webp" alt="Moperix — scheduling, jobs, quotes, invoices, employees, reports"></div>
   </div>
@@ -166,7 +166,7 @@
     <h2 data-en="Simple pricing. Unlimited users." data-es="Precios simples. Usuarios ilimitados.">Simple pricing. Unlimited users.</h2>
     <p class="sub" data-en="Start with 15 days free — no card required. Pay annually and save 30%." data-es="Empieza con 15 días gratis — sin tarjeta. Paga anual y ahorra 30%.">Start with 15 days free — no card required. Pay annually and save 30%.</p>
     <div class="cards">
-      <div class="price-card">
+      <div class="price-card"><h3 data-en="Starter" data-es="Emprendedor">Starter</h3><div class="price">$14.99<small>/mo</small></div><div class="annual" data-en="$126/year with annual billing" data-es="$126/año con pago anual">$126/year with annual billing</div><ul><li data-en="1 user" data-es="1 usuario">1 user</li><li data-en="Clients, jobs &amp; scheduling" data-es="Clientes, trabajos y agenda">Clients, jobs &amp; scheduling</li><li data-en="Quotes &amp; invoices" data-es="Cotizaciones y facturas">Quotes &amp; invoices</li><li data-en="Payment link + QR" data-es="Link de pago + QR">Payment link + QR</li><li data-en="Expenses by photo" data-es="Gastos por foto">Expenses by photo</li></ul><a class="btn btn-navy pilot-link" href="#" data-en="Start free" data-es="Empieza gratis">Start free</a></div><div class="price-card">
         <h3>Essential</h3>
         <div class="price">$29.99<small>/mo</small></div>
         <div class="annual" data-en="$252/year with annual billing" data-es="$252/año con pago anual">$252/year with annual billing</div>
@@ -204,7 +204,7 @@
         <a class="btn btn-navy pilot-link" href="#" data-en="Start free" data-es="Empezar gratis">Start free</a>
       </div>
     </div>
-    <p class="unlimited" data-en="Every plan includes unlimited users — your whole crew, one price." data-es="Todos los planes incluyen usuarios ilimitados — todo tu equipo, un solo precio.">Every plan includes unlimited users — your whole crew, one price.</p>
+    <p class="unlimited" data-en="Unlimited users from Essential up — your whole crew, one price." data-es="Usuarios ilimitados desde Esencial — todo tu equipo, un solo precio.">Unlimited users from Essential up — your whole crew, one price.</p>
   </div>
 </section>
 
